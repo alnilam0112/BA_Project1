@@ -1,0 +1,30 @@
+/* ======= header ======= */
+  .navbar {
+  display: flex; 
+  align-items: center;   
+  justify-content: space-between; 
+  padding: 0 20px;    
+  background-color: #f4f1f1;      
+}
+
+.nav-list {
+  list-style: none;  
+  display: flex;
+  gap: 50px;
+}
+
+.nav-link {
+  text-decoration: none; 
+  color: #333;
+}
+
+ul.nav-list li a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-img {
+  height: 110px; 
+  width: 170px;
+}
