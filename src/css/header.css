@@ -1,16 +1,27 @@
 /* ======= header ======= */
+
+@font-face {
+  font-family: montserrat;
+  src: url("../font/Montserrat-VariableFont_wght.ttf") format("truetype");
+}
+
+.header {
+  background-color: #f4f1f1; 
+
+}
+
   .navbar {
   display: flex; 
   align-items: center;   
   justify-content: space-between; 
-  padding: 0 20px;    
-  background-color: #f4f1f1;      
+  margin : 0 25px; 
+       
 }
 
 .nav-list {
   list-style: none;  
   display: flex;
-  gap: 50px;
+  gap: 60px;
 }
 
 .nav-link {
@@ -22,9 +33,11 @@ ul.nav-list li a {
   display: flex;
   align-items: center;
   gap: 8px;
+  font-family: montserrat, sans-serif;
 }
 
 .logo-img {
-  height: 110px; 
-  width: 170px;
+  height: 90px; 
+  width: 140px;
 }
+

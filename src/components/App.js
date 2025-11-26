@@ -1,7 +1,12 @@
-import logo from './logo.svg';
-import 'css/App.css';
+import '../css/App.css';
+import Header from './header';
 
 function App() {
+  return (
+    <div>
+      <Header />
+    </div>
+  );
 }
 
 export default App;
