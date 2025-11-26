@@ -36,8 +36,20 @@ ul.nav-list li a {
   font-family: montserrat, sans-serif;
 }
 
+a:hover {
+  color: #da5b21; 
+  font-weight: bold;
+}
+
+img:hover {
+   color: #da5b21; 
+   font-weight: bold;
+}
+
 .logo-img {
   height: 90px; 
   width: 140px;
 }
+
+
 
