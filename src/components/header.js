@@ -7,7 +7,7 @@ function Header() {
       <div className="navbar">
 
         <div className="logo">
-          <img src="/img/logo.png" alt="Logo" className="logo-img" />
+          <a href="#accueil"><img src="/img/logo.png" alt="Logo" className="logo-img" /></a>
         </div>
 
         <nav class="nav">
@@ -21,7 +21,7 @@ function Header() {
     <li class="nav-item">
       <a href="#services" class="nav-link">
         <i class="bi bi-gear"></i>
-        Services
+        Nos services
       </a>
     </li>
     <li class="nav-item">
