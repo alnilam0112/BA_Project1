@@ -1,6 +1,7 @@
 import '../css/App.css';
 import Header from './header';
 import Accueil, { Contact, Presentation, Slider, TitrePage } from './accueil';
+import Footer from './footer';
 
 function App() {
   return (
@@ -11,6 +12,10 @@ function App() {
 
       <div>
         <TitrePage /> , <Slider />, <Presentation />, <Contact/>
+      </div>
+
+      <div>
+        <Footer />
       </div>
     </div>
   );
