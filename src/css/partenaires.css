@@ -1,0 +1,49 @@
+@font-face {
+    font-family: montserrat;
+    src: url("../font/Montserrat-VariableFont_wght.ttf") format("truetype");
+}
+
+
+.chapo h2 {
+    background-color: #da5b2159;
+    font-family: montserrat, sans-serif;
+    font-weight: 400;
+    padding: 15px;
+}
+
+.partenaires-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 20px;
+    margin: 0 1.5rem;
+    font-family: montserrat, sans-serif;
+    padding-top: 25px;
+}
+
+.partenaire-logo {
+    width: 150px;
+    height: auto;
+}
+.partenaire-dpd {
+    background-color: #f4f1f1;
+    border-radius: 80px 6px 6px 80px;
+    text-align: center;
+    padding: 15px;
+    
+}
+
+.partenaire-dpd p {
+    text-align: left; 
+}
+
+.partenaire-mondialrelay {
+    background-color: #f4f1f1;
+    border-radius: 6px 80px 80px 6px;
+     text-align: center;
+    padding: 15px;
+}
+
+.partenaire-mondialrelay p {
+    text-align: left; 
+}

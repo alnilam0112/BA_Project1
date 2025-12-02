@@ -1,25 +1,47 @@
-import '../css/App.css';
-import Header from './header';
-import Accueil, { Contact, Presentation, Slider, TitrePage } from './accueil';
-import Footer from './footer';
+import React from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+import "../css/App.css";
+import Header from "./header";
+import Footer from "./footer";
+
+// Composants de la page d'accueil
+import { TitrePage, Slider, Presentation, Contact } from "./accueil";
+
+// Page partenaires
+import Partenaires from "./partenaires";
 
 function App() {
   return (
-    <div>
-      <div>
-        <Header />
-      </div>
+    <BrowserRouter>
 
-      <div>
-        <TitrePage /> , <Slider />, <Presentation />, <Contact/>
-      </div>
+      <Header />
 
-      <div>
-        <Footer />
-      </div>
-    </div>
+      <Routes>
+        {/* Page d'accueil */}
+        <Route
+          path="/accueil"
+          element={
+            <>
+              <TitrePage />
+              <Slider />
+              <Presentation />
+              <Contact />
+            </>
+          }
+        />
+
+        {/* Page partenaires */}
+        <Route path="/partenaires" element={<Partenaires />} />
+      </Routes>
+
+      <Footer />
+
+    </BrowserRouter>
   );
 }
 
 export default App;
+
+
 

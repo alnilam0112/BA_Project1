@@ -1,4 +1,5 @@
 import '../css/header.css';
+import { Link } from "react-router-dom";
 
 function Header() {
   return (
@@ -7,40 +8,42 @@ function Header() {
       <div className="navbar">
 
         <div className="logo">
-          <a href="#accueil"><img src="/img/logo.png" alt="Logo" className="logo-img" /></a>
+          <Link to="/accueil">
+          <img src="/img/logo.png" alt="Logo" className="logo-img" />
+          </Link>
         </div>
 
-        <nav class="nav">
-  <ul class="nav-list">
-    <li class="nav-item">
-      <a href="#accueil" class="nav-link">
-        <i class="bi bi-house-door"></i>
+        <nav className="nav">
+  <ul className="nav-list">
+    <li className="nav-item">
+      <Link to="/accueil" className="nav-link">
+        <i className="bi bi-house-door"></i>
         Accueil
-      </a>
+      </Link>
     </li>
-    <li class="nav-item">
-      <a href="#services" class="nav-link">
-        <i class="bi bi-gear"></i>
+    <li className="nav-item">
+      <Link to="/services" className="nav-link">
+        <i className="bi bi-gear"></i>
         Nos services
-      </a>
+      </Link>
     </li>
-    <li class="nav-item">
-      <a href="#nosclients" class="nav-link">
-        <i class="bi bi-people"></i>
-        Nos clients
-      </a>
+    <li className="nav-item">
+      <Link to="/partenaires" className="nav-link">
+        <i className="bi bi-people"></i>
+        Nos partenaires
+      </Link>
     </li>
-    <li class="nav-item">
-      <a href="#notreflotte" class="nav-link">
-        <i class="bi bi-truck"></i>
+    <li className="nav-item">
+      <Link to="/notreflotte" className="nav-link">
+        <i className="bi bi-truck"></i>
         Notre flotte
-      </a>
+      </Link>
     </li>
-    <li class="nav-item">
-      <a href="#contact" class="nav-link">
-        <i class="bi bi-telephone"></i>
+    <li className="nav-item">
+      <Link to="/contact" className="nav-link">
+        <i className="bi bi-telephone"></i>
         Contact
-      </a>
+      </Link>
     </li>
   </ul>
 </nav>
