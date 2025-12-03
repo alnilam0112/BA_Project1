@@ -1,0 +1,55 @@
+@font-face {
+  font-family: montserrat;
+  src: url("../font/Montserrat-VariableFont_wght.ttf") format("truetype");
+}
+
+.services-page {
+  width: 100%;
+  padding: 60px 20px;
+  background-color: #ffffff;
+  font-family: inherit;
+}
+
+/* Titre */
+.services-title {
+  text-align: center;
+  font-size: 36px;
+  margin-bottom: 60px;
+}
+
+/* Container global */
+.services-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Carte service */
+.service-card {
+  display: flex;
+  gap: 30px; 
+  padding: 20px;
+  background-color: #dbe7ee;
+  border-radius: 8px;
+}
+
+/* Zone image */
+.service-image {
+  width: 220px;
+  height: 160px;
+  background-color: #bfcdd6; /* placeholder image */
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+/* Contenu texte */
+.service-content h2 {
+  margin-bottom: 15px;
+  font-size: 20px;
+}
+
+.service-content p {
+  margin-bottom: 12px;
+  line-height: 1.6;
+  font-size: 14px;
+}
