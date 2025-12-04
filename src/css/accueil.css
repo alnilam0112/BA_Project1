@@ -23,7 +23,7 @@ h1 {
 .slide-content {
     display: flex;
     align-items: stretch;
-    height: 400px;
+    height: 450px;
     background-color: #06416b59;
     border-radius: 6px;
     z-index: 1;
@@ -124,7 +124,8 @@ a {
     align-items: stretch;
 }
 
-.form-container, .map-container {
+.form-container,
+.map-container {
     flex: 1;
     margin: 0 45px;
     padding: 2rem;
@@ -136,10 +137,11 @@ a {
     margin-bottom: 1rem;
 }
 
-.form-group input, textarea {
+.form-group input,
+textarea {
     font-family: Arial, Helvetica, sans-serif;
     border-radius: 4px;
-    border: 1.5px solid #06416b59;   
+    border: 1.5px solid #06416b59;
 }
 
 input {
@@ -183,9 +185,84 @@ button:hover {
 }
 
 .map-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
+/* ======= MEDIA QUERIES ======= */
+/* =======               ======= */
 
+
+@media (max-width: 1110px) {
+
+    h1 {
+        font-size: 30px;
+    }
+
+    .slide-content {
+        height: auto;
+    }
+
+    .slide-text h2 {
+        font-size: 20px;
+    }
+
+    .slide-text p {
+        font-size: 14px;
+    }
+
+    .blocText {
+        margin-left: 100px;
+        margin-right: 100px;
+    }
+
+    .split-container {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .map-container iframe {
+        display: block;
+        margin: 0 auto;
+    }
+
+
+}
+
+@media (max-width: 800px) {
+
+    .slide-image {
+        display: none;
+    }
+
+    .slide-content {
+        height: auto;
+    }
+
+    .slide-text {
+        width: 100%;
+    }
+
+    .blocText {
+        padding-top: 20px;
+        margin: 0 30px;
+    }
+
+    .split-container {
+        display: block;
+    }
+
+    .form-container,
+    .map-container {
+        margin: 0;
+    }
+
+    .map-container iframe {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16/9;
+        display: block;
+    }
+
+}

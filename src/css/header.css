@@ -71,8 +71,9 @@ img:hover {
 }
 
 
+/* ======= Media Queries ======= */ 
 
-@media (max-width: 1024px) {
+@media (max-width: 1110px) {
 
   .logo-img {
     height: 70px;
