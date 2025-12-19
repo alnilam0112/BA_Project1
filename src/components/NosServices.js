@@ -1,14 +1,71 @@
+import { useEffect } from "react";
+import "../css/NosServices.css";
+
 function NosServices() {
+
+  useEffect(() => {
+    document.title = "BA Aquitaine - Nos Services";
+  }, []);
+
   return (
-    <div style={{ padding: "20px" }}>
-      <h1>Nos Services</h1>
-      <p>Ici vous pouvez détailler tous vos services proposés.</p>
-      <ul>
-        <li>Service 1</li>
-        <li>Service 2</li>
-        <li>Service 3</li>
-      </ul>
-    </div>
+    <main className="services-page">
+      <h1 className="services-title">BA Aquitaine - Nos Services</h1>
+
+      <section className="services-container">
+
+        <article className="service-card">
+          <div className="service-image"></div>
+          <div className="service-content">
+            <h2>Lorem ipsum occaecat</h2>
+            <p>
+              Lorem ipsum in aliquip mollit labore eiusmod. Excepteur laborum nisi.
+              Magna ut laboris duis officia id eu do. Dolore nulla consectetur
+              consequat occaecat est et.
+            </p>
+            <p>
+              Ex pariatur nostrud. Elit commodo amet voluptate fugiat culpa non
+              proident quis sint. Sed sunt exercitation veniam adipisicing ea
+              cupidatat reprehenderit aliqua tempor.
+            </p>
+          </div>
+        </article>
+
+        <article className="service-card">
+          <div className="service-image"></div>
+          <div className="service-content">
+            <h2>Lorem ipsum occaecat</h2>
+            <p>
+              Lorem ipsum in aliquip mollit labore eiusmod. Excepteur laborum nisi.
+              Magna ut laboris duis officia id eu do. Dolore nulla consectetur
+              consequat occaecat est et.
+            </p>
+            <p>
+              Ex pariatur nostrud. Elit commodo amet voluptate fugiat culpa non
+              proident quis sint. Sed sunt exercitation veniam adipisicing ea
+              cupidatat reprehenderit aliqua tempor.
+            </p>
+          </div>
+        </article>
+
+        <article className="service-card">
+          <div className="service-image"></div>
+          <div className="service-content">
+            <h2>Lorem ipsum occaecat</h2>
+            <p>
+              Lorem ipsum in aliquip mollit labore eiusmod. Excepteur laborum nisi.
+              Magna ut laboris duis officia id eu do. Dolore nulla consectetur
+              consequat occaecat est et.
+            </p>
+            <p>
+              Ex pariatur nostrud. Elit commodo amet voluptate fugiat culpa non
+              proident quis sint. Sed sunt exercitation veniam adipisicing ea
+              cupidatat reprehenderit aliqua tempor.
+            </p>
+          </div>
+        </article>
+
+      </section>
+    </main>
   );
 }
 

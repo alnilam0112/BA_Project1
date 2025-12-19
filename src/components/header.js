@@ -5,10 +5,8 @@ import { useState } from "react";
 function Header() {
   const [open, setOpen] = useState(false);
   return (
-
     <header className="header">
       <div className="navbar">
-
         <div className="logo">
           <Link to="/accueil">
             <img src="/img/logo.png" alt="Logo" className="logo-img" />
@@ -54,11 +52,8 @@ function Header() {
             </li>
           </ul>
         </nav>
-
       </div>
     </header>
-
-
   );
 }
 
