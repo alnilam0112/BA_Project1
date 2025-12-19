@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import "../css/App.css";
 import Header from "./header";
 import Footer from "./footer";
+import { Navigate } from "react-router-dom";
 
 // Composants de la page d'accueil
 import { TitrePage, Slider, Presentation, Contact } from "./accueil";
@@ -20,7 +21,7 @@ function App() {
       <Routes>
         {/* Page d'accueil */}
         <Route
-          path="/accueil"
+          path="/"
           element={
             <>
               <TitrePage />
@@ -30,6 +31,8 @@ function App() {
             </>
           }
         />
+
+        <Route path="/accueil" element={<Navigate to="/" />} />
 
         {/* Page partenaires */}
         <Route path="/partenaires" element={<Partenaires />} />

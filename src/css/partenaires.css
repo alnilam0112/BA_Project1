@@ -8,7 +8,10 @@
     background-color: #da5b2159;
     font-family: montserrat, sans-serif;
     font-weight: 400;
-    padding: 15px;
+    padding: 25px;
+    margin: 25px;
+    border-radius: 6px;
+    text-align: center;
 }
 
 .partenaires-container {

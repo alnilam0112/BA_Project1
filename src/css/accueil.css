@@ -139,7 +139,8 @@ a {
 
 .form-group input,
 textarea {
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: montserrat, sans-serif;
+    font-size: 14px;
     border-radius: 4px;
     border: 1.5px solid #06416b59;
 }

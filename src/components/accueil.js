@@ -180,7 +180,34 @@ export function Contact() {
                 {/* gauche */}
                 <div className="form-container">
                     <h2>Contactez-nous</h2>
-                    <form className="contact-form">
+                    <form className="contact-form"
+                    onSubmit={async (e) => {
+                        e.preventDefault();
+                        const formData = {
+                            lastname: e.target.lastname.value,
+                            firstname: e.target.firstname.value,
+                            email: e.target.email.value,
+                            phone: e.target.phone.value,
+                            message: e.target.message.value,
+                        };
+
+                        try {
+                            const response = await fetch("http://localhost:5000/accueil", {
+                                method: "POST",
+                                headers: {
+                                    "Content-Type": "application/json",
+                                },
+                                body: JSON.stringify(formData),
+                            });
+                            const result = await response.json();
+                            alert("Formulaire envoyé avec succès !");
+                        } catch (error) {
+                            alert("Erreur lors de l'envoi du formulaire :");
+                            console.error("Erreur:", error); 
+                        }
+                    }
+                      
+                    }>
                         {formFields.map((field) => (
                             <div key={field.id} className="form-group">
                                 <label htmlFor={field.id}>{field.label} :</label>
