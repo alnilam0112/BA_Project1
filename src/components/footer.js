@@ -1,5 +1,7 @@
 import "../css/footer.css";
 import { FaFacebook, FaLinkedin } from "react-icons/fa";
+import { Link } from "react-router-dom";
+
 
 function Footer() {
   return (
@@ -7,14 +9,14 @@ function Footer() {
       <div className="footer-content">
 
         {/* Mentions légales */}
-        <a href="/mentions-legales" className="footer-link">
+        <Link to="/mentions-legales" className="footer-link">
           Mentions légales
-        </a>
+        </Link>
         
         {/* Cookies */}
-        <a href="/cookies" className="footer-link">
+        <Link to="/cookies" className="footer-link">
           Cookies
-        </a>
+        </Link>
 
         {/* Facebook */}
         <a

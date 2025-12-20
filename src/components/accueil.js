@@ -174,7 +174,7 @@ export function Contact() {
     const googleMapsUrl = "https://www.google.com/maps/place/Votre+Adresse";
 
     return (
-        <div className="contact-section">
+        <div className="contact-section" id="contact">
             <div className="split-container">
 
                 {/* gauche */}

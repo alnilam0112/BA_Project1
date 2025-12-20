@@ -1,6 +1,7 @@
 import '../css/header.css';
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import { HashLink } from 'react-router-hash-link';
 
 function Header() {
   const [open, setOpen] = useState(false);
@@ -45,10 +46,10 @@ function Header() {
               </Link>
             </li>
             <li className="nav-item">
-              <Link to="/contact" className="nav-link">
+              <HashLink to="/#contact" className="nav-link">
                 <i className="bi bi-telephone"></i>
                 Contact
-              </Link>
+              </HashLink>
             </li>
           </ul>
         </nav>
