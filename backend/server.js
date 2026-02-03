@@ -4,9 +4,10 @@ const cors = require("cors");
 const nodemailer = require("nodemailer"); // pour envoyer des mails
 
 const app = express();
-const PORT = 5000;
+const PORT = 3000;
+require("dotenv").config(); // pour charger les variables d’environnement
 
-// --- Middleware (config de base) ---
+// --- Middleware ---
 app.use(express.json()); // permet à Express de lire le corps des requêtes JSON
 app.use(
   cors({
@@ -20,14 +21,38 @@ app.use(
 const transporter = nodemailer.createTransport({
   service: "gmail", 
   auth: {
-    user: "axell.castandet@gmail.com", 
-    pass: "mudownofwcbuzrlg", // mot de passe d’application
+    user: process.env.MAIL_USER,
+    pass: process.env.MAIL_PASS, // mot de passe d’application
   },
 });
+
+function isValidEmail(email) {
+  if (typeof email !== "string") return false;
+  const trimmed = email.trim();
+  // Regex simple : texte@texte.domaine
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed);
+}
+
 
 // --- Route POST pour recevoir les messages du formulaire ---
 app.post(["/", "/accueil"], async (req, res) => {
   const { lastname, firstname, email, phone, message } = req.body;
+
+  // Vérification des champs obligatoires 
+  if (!lastname || !firstname || !email || !message) {
+    return res.status(400).json({
+      success: false,
+      message: "Veuillez remplir tous les champs obligatoires.",
+    });
+  }
+
+  // Validation de l'email
+  if (!isValidEmail(email)) {
+    return res.status(400).json({
+      success: false,
+      message: "Adresse email invalide.",
+    });
+  }
 
   console.log("Nouveau message reçu :", req.body);
 
@@ -47,7 +72,7 @@ app.post(["/", "/accueil"], async (req, res) => {
       Message :
       ${message}
     `,
-    replyTo: email, // 💡 Permet de répondre directement au visiteur
+    replyTo: email, // Permet de répondre directement au visiteur
   };
 
   try {
@@ -69,6 +94,10 @@ app.post(["/", "/accueil"], async (req, res) => {
 });
 
 // --- Lancer le serveur ---
+if(process.env.NODE_ENV !== 'test' ) {
 app.listen(PORT, () => {
   console.log(`🚀 Serveur Express lancé sur http://localhost:${PORT}`);
 });
+}
+
+module.exports = app; // pour les tests
