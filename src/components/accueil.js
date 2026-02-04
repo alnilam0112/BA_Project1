@@ -5,6 +5,7 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { MdLocationOn } from "react-icons/md";
+import { useState } from 'react';
 
 
 
@@ -163,12 +164,14 @@ export function Presentation() {
 }
 
 export function Contact() {
+    const [loading, setLoading] = useState(false);
+
     const formFields = [
-        { label: "Nom", id: "lastname", type: "text", name: "lastname" },
-        { label: "Prénom", id: "firstname", type: "text", name: "firstname" },
-        { label: "Email", id: "email", type: "email", name: "email" },
-        { label: "Téléphone", id: "phone", type: "tel", name: "phone" },
-        { label: "Message", id: "message", type: "textarea", name: "message" },
+        { label: "Nom *", id: "lastname", type: "text", name: "lastname" },
+        { label: "Prénom *", id: "firstname", type: "text", name: "firstname" },
+        { label: "Email *", id: "email", type: "email", name: "email" },
+        { label: "Téléphone *", id: "phone", type: "tel", name: "phone" },
+        { label: "Message *", id: "message", type: "textarea", name: "message" },
     ];
 
     const googleMapsUrl = "https://www.google.com/maps/place/Votre+Adresse";
@@ -181,33 +184,55 @@ export function Contact() {
                 <div className="form-container">
                     <h2>Contactez-nous</h2>
                     <form className="contact-form"
-                    onSubmit={async (e) => {
-                        e.preventDefault();
-                        const formData = {
-                            lastname: e.target.lastname.value,
-                            firstname: e.target.firstname.value,
-                            email: e.target.email.value,
-                            phone: e.target.phone.value,
-                            message: e.target.message.value,
-                        };
+                        onSubmit={async (e) => {
+                            e.preventDefault();
+                            if (loading) return; // éviter les soumissions multiples
+                            const formData = {
+                                lastname: e.target.lastname.value.trim(), // trim pour enlever les espaces inutiles
+                                firstname: e.target.firstname.value.trim(),
+                                email: e.target.email.value.trim(),
+                                phone: e.target.phone.value.trim(),
+                                message: e.target.message.value.trim(),
+                            };
 
-                        try {
-                            const response = await fetch("http://localhost:5000/accueil", {
-                                method: "POST",
-                                headers: {
-                                    "Content-Type": "application/json",
-                                },
-                                body: JSON.stringify(formData),
-                            });
-                            const result = await response.json();
-                            alert("Formulaire envoyé avec succès !");
-                        } catch (error) {
-                            alert("Erreur lors de l'envoi du formulaire :");
-                            console.error("Erreur:", error); 
+                            if (formData.lastname.length == 0 || formData.firstname.length == 0 || formData.email.length == 0 || formData.message.length == 0) { // champs obligatoires
+                                alert("Veuillez remplir tous les champs obligatoires.");
+                                return;
+                            }
+
+                            const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email); // validation simple pour l’email
+                            if (!emailOk) {
+                                alert("Email invalide.");
+                                return;
+                            }
+
+                            try {
+                                setLoading(true);
+                                const response = await fetch("http://localhost:5000/accueil", {
+                                    method: "POST",
+                                    headers: {
+                                        "Content-Type": "application/json",
+                                    },
+                                    body: JSON.stringify(formData),
+                                });
+
+                                const data = await response.json().catch(() => ({}));
+                                if (!response.ok) {
+                                    alert(data?.message || "Erreur lors de l'envoi du formulaire.");
+                                    return;
+                                }
+
+                                alert("Formulaire envoyé avec succès !");
+                                e.target.reset(); // réinitialiser le formulaire
+                            } catch (error) {
+                                alert("Erreur réseau : serveur indisponible.");
+                                console.error("Erreur:", error);
+                            } finally {
+                                setLoading(false);
+                            }
                         }
-                    }
-                      
-                    }>
+
+                        }>
                         {formFields.map((field) => (
                             <div key={field.id} className="form-group">
                                 <label htmlFor={field.id}>{field.label} :</label>
@@ -216,7 +241,6 @@ export function Contact() {
                                         id={field.id}
                                         name={field.name}
                                         required
-                                        placeholder={`Votre ${field.label.toLowerCase()}`}
                                     />
                                 ) : (
                                     <input
@@ -224,12 +248,11 @@ export function Contact() {
                                         id={field.id}
                                         name={field.name}
                                         required
-                                        placeholder={`Votre ${field.label.toLowerCase()}`}
                                     />
                                 )}
                             </div>
                         ))}
-                        <button type="submit">Envoyer</button>
+                        <button type="submit" disabled={loading}> {loading ? "Envoi en cours..." : "Envoyer"}</button>
                     </form>
                 </div>
 
@@ -244,12 +267,12 @@ export function Contact() {
                         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2832.6831355093987!2d-0.7171094242384785!3d44.76687657969517!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd54dc7d9af62f73%3A0xa2794bdef3cbce53!2sZI%20Auguste%2C%203%20Chem.%20d&#39;Auguste%2C%2033610%20Cestas!5e0!3m2!1sfr!2sfr!4v1764688191784!5m2!1sfr!2sfr"
                         width="600"
                         height="400"
-                        style={{ borderRadius: 6 , border: 0 }}
+                        style={{ borderRadius: 6, border: 0 }}
                         allowFullScreen
                         loading="lazy"
                         referrerPolicy="no-referrer-when-downgrade"
                     ></iframe>
-                   
+
                 </div>
 
 
