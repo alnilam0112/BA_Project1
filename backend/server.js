@@ -4,7 +4,7 @@ const cors = require("cors");
 const nodemailer = require("nodemailer"); // pour envoyer des mails
 
 const app = express();
-const PORT = 3000;
+const PORT = 5000;
 require("dotenv").config(); // pour charger les variables d’environnement
 
 // --- Middleware ---
@@ -12,10 +12,12 @@ app.use(express.json()); // permet à Express de lire le corps des requêtes JSO
 app.use(
   cors({
     origin: "http://localhost:3000", // autorise ton front React
-    methods: ["GET", "POST"],
+    methods: ["GET", "POST", "OPTIONS"],
     allowedHeaders: ["Content-Type"],
   })
 );
+
+app.options("*", cors()); // pour répondre aux requêtes préliminaires CORS
 
 // --- Configuration du transporteur Nodemailer ---
 const transporter = nodemailer.createTransport({
