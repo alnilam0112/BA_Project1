@@ -11,23 +11,29 @@ require("dotenv").config(); // pour charger les variables d’environnement
 app.use(express.json()); // permet à Express de lire le corps des requêtes JSON
 app.use(
   cors({
-    origin: "http://localhost:3000", // autorise ton front React
+    origin: "http://localhost:3000",
     methods: ["GET", "POST", "OPTIONS"],
     allowedHeaders: ["Content-Type"],
-  })
+  }),
 );
 
 app.options("*", cors()); // pour répondre aux requêtes préliminaires CORS
 
 // --- Configuration du transporteur Nodemailer ---
 const transporter = nodemailer.createTransport({
-  service: "gmail", 
+  service: "gmail",
   auth: {
     user: process.env.MAIL_USER,
-    pass: process.env.MAIL_PASS, // mot de passe d’application
+    pass: process.env.MAIL_PASS,
   },
 });
 
+/**
+ * Fonction pour valider une adresse email simple
+ * Regex basique : doit contenir un texte, suivi de @, suivi d’un autre texte, suivi d’un point et d’un domaine
+ * @param {*} email
+ * @return {boolean} true si l’email est valide, false sinon
+ */
 function isValidEmail(email) {
   if (typeof email !== "string") return false;
   const trimmed = email.trim();
@@ -35,12 +41,11 @@ function isValidEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed);
 }
 
-
 // --- Route POST pour recevoir les messages du formulaire ---
 app.post(["/", "/accueil"], async (req, res) => {
   const { lastname, firstname, email, phone, message } = req.body;
 
-  // Vérification des champs obligatoires 
+  // Vérification des champs obligatoires
   if (!lastname || !firstname || !email || !message) {
     return res.status(400).json({
       success: false,
@@ -61,7 +66,7 @@ app.post(["/", "/accueil"], async (req, res) => {
   // --- Préparer le contenu de l'email ---
   const mailOptions = {
     from: email, // l’adresse du visiteur
-    to: "axell.castandet@gmail.com",   
+    to: "axell.castandet@gmail.com",
     subject: `Nouveau message de ${firstname} ${lastname}`,
     text: `
       Vous avez reçu un nouveau message depuis le site web :
@@ -96,10 +101,10 @@ app.post(["/", "/accueil"], async (req, res) => {
 });
 
 // --- Lancer le serveur ---
-if(process.env.NODE_ENV !== 'test' ) {
-app.listen(PORT, () => {
-  console.log(`🚀 Serveur Express lancé sur http://localhost:${PORT}`);
-});
+if (process.env.NODE_ENV !== "test") {
+  app.listen(PORT, () => {
+    console.log(`🚀 Serveur Express lancé sur http://localhost:${PORT}`);
+  });
 }
 
 module.exports = app; // pour les tests

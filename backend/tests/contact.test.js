@@ -48,5 +48,3 @@ describe("POST /accueil", () => {
     expect(res.body.success).toBe(false);
   });
 });
-
-

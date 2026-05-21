@@ -1,7 +1,7 @@
-import '../css/header.css';
+import "../css/header.css";
 import { Link } from "react-router-dom";
 import { useState } from "react";
-import { HashLink } from 'react-router-hash-link';
+import { HashLink } from "react-router-hash-link";
 
 function Header() {
   const [open, setOpen] = useState(false);
@@ -15,9 +15,13 @@ function Header() {
         </div>
 
         <nav className="nav">
-
-          <div className={`burger ${open ? "active" : ""}`} onClick={() => setOpen(!open)}>
-            <span></span><span></span><span></span>
+          <div
+            className={`burger ${open ? "active" : ""}`}
+            onClick={() => setOpen(!open)}
+          >
+            <span></span>
+            <span></span>
+            <span></span>
           </div>
 
           <ul className={`nav-list ${open ? "active" : ""}`}>

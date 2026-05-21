@@ -2,14 +2,12 @@ import { useEffect } from "react";
 import "../css/notreflotte.css";
 
 function NotreFlotte() {
-
   useEffect(() => {
     document.title = "BA Aquitaine - Notre flotte";
   }, []);
 
   return (
     <main className="flotte-page">
-
       {/* Titre */}
       <h1 className="flotte-title">BA Aquitaine - Notre flotte</h1>
 
@@ -17,32 +15,28 @@ function NotreFlotte() {
       <section className="flotte-banner">
         <p>
           Chez BA Aquitaine, nous avançons avec des partenaires qui partagent
-          nos exigences de fiabilité et de proximité.  
-          Aux côtés de Mondial Relay et DPD, nous assurons chaque jour des
-          livraisons rapides, maîtrisées et adaptées à vos besoins.
+          nos exigences de fiabilité et de proximité. Aux côtés de Mondial Relay
+          et DPD, nous assurons chaque jour des livraisons rapides, maîtrisées
+          et adaptées à vos besoins.
         </p>
       </section>
 
       {/* Carte principale */}
       <section className="flotte-card">
-
         {/* Image */}
-        <div className="flotte-image">
-          {/* Image plus tard */}
-        </div>
-
+        <div className="flotte-image">{/* Image plus tard */}</div>
 
         {/* Texte */}
         <div className="flotte-text">
           <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-            Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-            Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+            eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
+            ad minim veniam, quis nostrud exercitation ullamco laboris.
           </p>
 
           <p>
-            Proident quis aliquip dolor mollit deserunt laboris. In tempor
-            est consequat sint exercitation ullamco ex labore. Quis sed aute.
+            Proident quis aliquip dolor mollit deserunt laboris. In tempor est
+            consequat sint exercitation ullamco ex labore. Quis sed aute.
           </p>
 
           <ul>
@@ -57,9 +51,7 @@ function NotreFlotte() {
             Eiusmod sit culpa. Excepteur minim anim adipisicing veniam.
           </p>
         </div>
-
       </section>
-
     </main>
   );
 }
